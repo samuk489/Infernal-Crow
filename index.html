@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#000000">
+    <title>Infernal Crow - Escape</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-title" content="Infernal Crow">
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-wrapper">
+    <canvas id="c" width="360" height="540"></canvas>
+</div>
+
+<!-- Fullscreen toggle -->
+<button id="btn-fullscreen" aria-label="Tela cheia" title="Tela cheia">
+    <svg id="fs-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+        <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+    </svg>
+</button>
+
+<!-- Landscape warning -->
+<div id="landscape-warn">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none"
+         stroke="#ff4400" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1" y="5" width="22" height="14" rx="2"/>
+        <path d="M16 12H8M12 8l4 4-4 4"/>
+    </svg>
+    <p>Vire o dispositivo na vertical para jogar</p>
+</div>
+
+<script type="text/javascript" src="file.js"> </script>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('service-worker.js').catch(() => {});
+        });
+    }
+</script>
+
+</body>
+</html>
